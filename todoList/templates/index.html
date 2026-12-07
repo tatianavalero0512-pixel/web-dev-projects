@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskPlanner - Organiza tus actividades</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+        <!-- Pantalla de inicio de sesión y registro -->
+    <section id="auth-section" class="auth-section">
+
+        <div class="auth-container">
+
+            <h1>TaskPlanner</h1>
+            <p>Organiza tus actividades y aprovecha mejor tu tiempo.</p>
+
+            <h2 id="auth-title">Iniciar sesión</h2>
+
+            <!-- Formulario de inicio de sesión -->
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="login-email">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="login-email"
+                        placeholder="Ingresa tu correo"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        placeholder="Ingresa tu contraseña"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Ingresar</button>
+
+                <p>
+                    ¿No tienes cuenta?
+                    <a href="#" id="show-register">Regístrate</a>
+                </p>
+
+            </form>
+
+            <!-- Formulario de registro -->
+            <form id="register-form" style="display: none;">
+
+                <div class="form-group">
+                    <label for="register-name">Nombre</label>
+                    <input
+                        type="text"
+                        id="register-name"
+                        placeholder="Ingresa tu nombre"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="register-email">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="register-email"
+                        placeholder="Ingresa tu correo"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="register-password">Contraseña</label>
+                    <input
+                        type="password"
+                        id="register-password"
+                        placeholder="Mínimo 6 caracteres"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Crear cuenta</button>
+
+                <p>
+                    ¿Ya tienes cuenta?
+                    <a href="#" id="show-login">Inicia sesión</a>
+                </p>
+
+            </form>
+
+            <p id="auth-message"></p>
+
+        </div>
+
+    </section>
+
+        <!-- Aplicación principal -->
+        <div id="app-section" style="display: none;">
+
+    <!-- Botón para abrir el menú lateral -->
+    <button id="menu-toggle" class="menu-toggle" type="button">
+        ☰
+    </button>
+
+    <!-- Menú lateral -->
+    <aside id="sidebar" class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>TaskPlanner</h2>
+            <p>Mi organización</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <button type="button" class="nav-item active" data-view="inicio">
+                <span>🏠</span> Inicio
+            </button>
+
+            <button type="button" class="nav-item" data-view="todas">
+                <span>📋</span> Todas las tareas
+            </button>
+
+            <button type="button" class="nav-item" data-view="pendientes">
+                <span>⏳</span> Pendientes
+            </button>
+
+            <button type="button" class="nav-item" data-view="completadas">
+                <span>✅</span> Completadas
+            </button>
+
+            <button type="button" class="nav-item" data-view="calendario">
+                <span>📅</span> Calendario
+            </button>
+
+        </nav>
+         <!-- Botón para cerrar sesión -->
+        <div class="sidebar-footer">
+            <button type="button" id="logout-btn" class="logout-btn">
+                <span>🚪</span> Cerrar sesión
+            </button>
+        </div>
+    </aside>
+
+    <!-- Encabezado principal -->
+<header class="header">
+    <h1>TaskPlanner</h1>
+    <p>Organiza tus actividades y aprovecha mejor tu tiempo.</p>
+</header>
+
+    <!-- Contenido principal -->
+    <main class="container">
+
+        <!-- 1. Resumen de actividades al inicio -->
+        <section class="dashboard" id="dashboard">
+
+            <div class="summary-card total-card">
+                <h3>Total de actividades</h3>
+                <p id="total-count">0</p>
+            </div>
+
+            <div class="summary-card pending-card">
+                <h3>Pendientes</h3>
+                <p id="pending-count">0</p>
+            </div>
+
+            <div class="summary-card completed-card">
+                <h3>Completadas</h3>
+                <p id="completed-count">0</p>
+            </div>
+
+        </section>
+
+        <!-- 2. Formulario para agregar actividades -->
+        <section class="task-form" id="task-form">
+
+            <h2>Nueva actividad</h2>
+
+            <div class="form-group">
+                <label for="todo-input">Nombre de la actividad</label>
+                <input
+                    type="text"
+                    id="todo-input"
+                    placeholder="¿Qué necesitas hacer?"
+                >
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="priority-input">Prioridad</label>
+                    <select id="priority-input">
+                        <option value="low">Baja</option>
+                        <option value="medium" selected>Media</option>
+                        <option value="high">Alta</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category-input">Categoría</label>
+                    <select id="category-input">
+                        <option value="personal">Personal</option>
+                        <option value="study">Estudio</option>
+                        <option value="work">Trabajo</option>
+                        <option value="other">Otros</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="date-input">Fecha</label>
+                    <input type="date" id="date-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="time-input">Hora</label>
+                    <input type="time" id="time-input">
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+
+            <button type="button" id="add-btn">
+             Agregar actividad
+            </button>
+
+            </div>
+            </button>
+
+        </section>
+
+        
+        
+        
+<!-- 3. Actividades organizadas por fecha -->
+<section class="task-section" id="task-section">
+
+    <h2>Mis actividades</h2>
+
+    <!-- Listado de actividades -->
+    <div id="todo-list"></div>
+
+</section>
+
+<!-- 4. Vista del calendario mensual -->
+<section class="calendar-section" id="calendar-section">
+
+    <div class="calendar-header">
+
+        <button type="button" id="prev-month">❮</button>
+
+        <h2 id="calendar-month">Mes y año</h2>
+
+        <button type="button" id="next-month">❯</button>
+
+    </div>
+
+    <div class="calendar-weekdays">
+        <div>Lun</div>
+        <div>Mar</div>
+        <div>Mié</div>
+        <div>Jue</div>
+        <div>Vie</div>
+        <div>Sáb</div>
+        <div>Dom</div>
+    </div>
+
+    <div id="calendar-days" class="calendar-days"></div>
+
+</section>
+
+    </main>
+        </div>
+    <!-- Archivo JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
